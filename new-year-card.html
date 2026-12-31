@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Fit the desktop spread to mobile screens and allow pinch zoom. -->
+  <meta name="viewport" content="width=980" />
+  <title>Happy New Year 2027 — To My Dearest Wife</title>
+
+  <!-- Google Fonts: Romantic Script, Editorial Serif, Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-deep: #0c0510;
+      --bg-plum: #1f0b1a;
+      --bg-velvet: #2c0d1f;
+      --gold: #e6c280;
+      --gold-light: #f7e2b5;
+      --gold-dark: #b38b45;
+      --rose-gold: #e8a5b0;
+      --crimson: #8c162d;
+      --crimson-bright: #c41e3a;
+      --crimson-deep: #4e0917;
+      --cream: #fdf9f6;
+      --cream-warm: #f5ebe1;
+      --ink: #3a1f28;
+      --ink-soft: #6b4550;
+
+      --font-script: 'Great Vibes', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 20%, #2a0d22 0%, #160714 55%, #09030c 100%);
+      color: var(--cream);
+      font-family: var(--font-serif);
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-screen interactive Canvas for stars, bokeh, petals, fireworks & lanterns */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* Subtle warm ambient vignette */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle at center, transparent 45%, rgba(8, 2, 10, 0.72) 100%);
+    }
+
+    /* Main Content Wrapper */
+    .page-wrapper {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 16px 110px;
+      pointer-events: none; /* Let background clicks reach canvas */
+    }
+
+    .page-wrapper > * {
+      pointer-events: auto;
+    }
+
+    /* Subtle top instruction hint */
+    .sky-hint {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(247, 226, 181, 0.68);
+      background: rgba(20, 7, 18, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(230, 194, 128, 0.2);
+      padding: 7px 16px;
+      border-radius: 999px;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       2. 3D LUXURY POP-UP GREETING CARD
+       ========================================================================== */
+    .card-stage {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1800px;
+      margin-top: 28px;
+      transition: transform 0.25s ease-out;
+    }
+
+    /* Card Container: Closed = single cover width; Open = full spread */
+    .card-book {
+      position: relative;
+      width: 400px;
+      max-width: 92vw;
+      height: 540px;
+      transform-style: preserve-3d;
+      transition: transform 1.25s var(--ease-spring), width 1.1s var(--ease-spring);
+      animation: cardFloat 5s ease-in-out infinite;
+    }
+
+    .card-book.is-open {
+      animation: none;
+      height: auto;
+      min-height: 540px;
+      width: 820px;
+      max-width: 94vw;
+      transform: rotateX(10deg) translateY(10px);
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px) rotateX(2deg) rotateY(-2deg); }
+      50% { transform: translateY(-10px) rotateX(4deg) rotateY(2deg); }
+    }
+
+    /* Soft luxury shadow beneath the card */
+    .card-shadow {
+      position: absolute;
+      inset: 20px 10px -24px 10px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(15, 3, 12, 0.35) 55%, transparent 78%);
+      filter: blur(18px);
+      transform: translateZ(-40px);
+      pointer-events: none;
+      transition: all 1.1s var(--ease-spring);
+    }
+
+    /* Left Panel (Inside Left + Front Cover on its reverse side) */
+    .card-left-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.35s var(--ease-spring), width 1.1s var(--ease-spring), left 1.1s var(--ease-spring);
+      z-index: 5;
+    }
+
+    .card-book.is-open .card-left-flap {
+      width: 50%;
+      left: 50%;
+      transform: rotateY(-180deg);
+    }
+
+    /* Right Base Panel (Inside Right) */
+    .card-right-base {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--cream-warm) 100%);
+      box-shadow: inset 12px 0 28px rgba(90, 35, 50, 0.08), 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(230, 194, 128, 0.55);
+      overflow: hidden;
+      transition: width 1.1s var(--ease-spring), border-radius 1.1s var(--ease-spring);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 34px 30px;
+    }
+
+    .card-book.is-open .card-right-base {
+      position: relative;
+      margin-left: auto;
+      min-height: 540px;
+      height: auto;
+      width: 50%;
+      border-radius: 0 16px 16px 0;
+    }
+
+    /* Front Cover & Inside Left Faces */
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* FRONT COVER (Crimson Velvet + Gold Foil) */
+    .card-front {
+      background:
+        radial-gradient(circle at 30% 20%, rgba(196, 30, 58, 0.35), transparent 60%),
+        linear-gradient(145deg, #6e0e22 0%, #4b0816 52%, #2c040c 100%);
+      border: 1.5px solid rgba(230, 194, 128, 0.65);
+      box-shadow:
+        inset 0 0 40px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 8px rgba(230, 194, 128, 0.1),
+        0 25px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 34px 28px 36px;
+      text-align: center;
+    }
+
+    /* Metallic Shimmer Sweep on Front Cover */
+    .card-front::after {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        115deg,
+        transparent 38%,
+        rgba(247, 226, 181, 0.14) 48%,
+        rgba(255, 255, 255, 0.22) 50%,
+        rgba(247, 226, 181, 0.12) 52%,
+        transparent 62%
+      );
+      transform: translateX(-120%);
+      animation: shimmerSweep 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 60% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    /* Ornate SVG Corner Filigrees */
+    .corner-filigree {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .corner-tl { top: 14px; left: 14px; }
+    .corner-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .corner-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .corner-br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+    .cover-subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-top: 14px;
+    }
+
+    .cover-title-wrap {
+      margin: 12px 0;
+    }
+
+    .cover-to {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .cover-main-title {
+      font-family: var(--font-script);
+      font-size: 3.35rem;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #fff5dc 0%, #e6c280 55%, #b98d44 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .cover-year {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      color: var(--gold-light);
+      margin-top: 6px;
+      padding-left: 0.35em;
+    }
+
+    .cover-divider {
+      width: 140px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 14px auto;
+    }
+
+    /* Interactive 3D Wax Seal Button */
+    .wax-seal-btn {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+      transition: transform 0.35s var(--ease-pop), opacity 0.4s ease;
+      z-index: 10;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.95);
+    }
+
+    .wax-seal-glow {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 194, 128, 0.45) 0%, rgba(196, 30, 58, 0.25) 45%, transparent 70%);
+      animation: sealPulse 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.65; }
+      50% { transform: scale(1.14); opacity: 1; }
+    }
+
+    .seal-prompt {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 10px;
+      opacity: 0.9;
+      animation: gentleBlink 2.4s ease-in-out infinite;
+    }
+
+    @keyframes gentleBlink {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* INSIDE LEFT PANEL (Back of Front Cover) */
+    .card-inside-left {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, var(--cream-warm) 0%, var(--cream) 100%);
+      border-radius: 16px 0 0 16px;
+      border: 1px solid rgba(230, 194, 128, 0.55);
+      box-shadow: inset -12px 0 28px rgba(90, 35, 50, 0.08);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    /* Inner Gold Frame Line */
+    .inner-gold-border {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(190, 145, 78, 0.35);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .inside-badge {
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 6px;
+    }
+
+    .inside-heading {
+      font-family: var(--font-script);
+      font-size: 2.85rem;
+      line-height: 1.12;
+      color: var(--crimson);
+      margin: 6px 0 2px;
+      text-shadow: 0 2px 8px rgba(140, 22, 45, 0.12);
+    }
+
+    .inside-year-pill {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.28em;
+      color: var(--gold-dark);
+      padding: 3px 16px 3px 20px;
+      border-top: 1px solid rgba(179, 139, 69, 0.45);
+      border-bottom: 1px solid rgba(179, 139, 69, 0.45);
+      margin-bottom: 12px;
+    }
+
+    .inside-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 300px;
+      margin: 0 auto 14px;
+    }
+
+    .inside-footer-heart {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    /* INSIDE RIGHT PANEL (Love Letter) */
+    .letter-content {
+      position: relative;
+      z-index: 2;
+      color: var(--ink);
+      text-align: left;
+      padding: 6px 8px;
+    }
+
+    .letter-salutation {
+      font-family: var(--font-script);
+      font-size: 2.2rem;
+      color: var(--crimson);
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s var(--ease-spring);
+    }
+
+    .letter-para {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      line-height: 1.62;
+      color: var(--ink);
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s var(--ease-spring);
+    }
+
+    .letter-sign {
+      font-family: var(--font-script);
+      font-size: 1.95rem;
+      color: var(--crimson);
+      text-align: right;
+      margin-top: 14px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s var(--ease-spring);
+    }
+
+    .card-book.is-open .letter-salutation { opacity: 1; transform: translateY(0); transition-delay: 0.65s; }
+    .card-book.is-open .letter-para:nth-of-type(1) { opacity: 1; transform: translateY(0); transition-delay: 0.9s; }
+    .card-book.is-open .letter-para:nth-of-type(2) { opacity: 1; transform: translateY(0); transition-delay: 1.15s; }
+    .card-book.is-open .letter-para:nth-of-type(3) { opacity: 1; transform: translateY(0); transition-delay: 1.4s; }
+    .card-book.is-open .letter-sign { opacity: 1; transform: translateY(0); transition-delay: 1.65s; }
+
+    /* ==========================================================================
+       3. 3D POP-UP FLOWER BOUQUET
+       ========================================================================== */
+    .popup-bouquet-anchor {
+      flex: 1 1 210px;
+      width: 100%;
+      min-height: 0;
+      position: relative;
+      transform-origin: bottom center;
+      transform: perspective(600px) rotateX(88deg) scale(0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 1.35s var(--ease-pop) 0.35s, opacity 0.65s ease 0.35s;
+      filter: drop-shadow(0 9px 9px rgba(35, 8, 18, 0.25));
+    }
+
+    .card-book.is-open .popup-bouquet-anchor {
+      opacity: 1;
+      transform: perspective(600px) rotateX(-5deg) scale(1);
+    }
+
+    .bouquet-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Gentle evening breeze sway on individual flower groups */
+    .sway-slow {
+      transform-origin: 160px 265px;
+      animation: breezeSway 4.8s ease-in-out infinite;
+    }
+    .sway-med {
+      transform-origin: 160px 265px;
+      animation: breezeSwayAlt 4.1s ease-in-out infinite;
+    }
+    .sway-fast {
+      transform-origin: 160px 265px;
+      animation: breezeSway 3.6s ease-in-out infinite reverse;
+    }
+
+    @keyframes breezeSway {
+      0%, 100% { transform: rotate(-1.8deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+    @keyframes breezeSwayAlt {
+      0%, 100% { transform: rotate(1.6deg); }
+      50% { transform: rotate(-2.1deg); }
+    }
+
+    /* ==========================================================================
+       4. 3-PHOTO MEMORY GALLERY ("OUR PRECIOUS MOMENTS")
+       ========================================================================== */
+    .gallery-section {
+      width: 100%;
+      max-width: 960px;
+      margin-top: 0;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      pointer-events: none;
+      transition: opacity 1s ease 0.9s, transform 1s var(--ease-spring) 0.9s;
+      max-height: 0;
+      overflow: hidden;
+    }
+
+    .gallery-section.is-visible {
+      margin-top: 64px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      max-height: none;
+      overflow: visible;
+    }
+
+    .gallery-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 6px;
+    }
+
+    .gallery-title {
+      font-family: var(--font-script);
+      font-size: 3rem;
+      background: linear-gradient(180deg, #fff5dc 0%, #e6c280 65%, #b98d44 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 32px;
+    }
+
+    .polaroid-fan {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: 10px 0 24px;
+    }
+
+    .polaroid-card {
+      position: relative;
+      width: 265px;
+      background: linear-gradient(180deg, #fffdfb 0%, #f6ede4 100%);
+      border-radius: 12px;
+      padding: 14px 14px 20px;
+      border: 1.5px solid rgba(230, 194, 128, 0.75);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 24px rgba(230, 194, 128, 0.12);
+      cursor: pointer;
+      transition: transform 0.45s var(--ease-pop), box-shadow 0.45s ease;
+      transform-origin: center bottom;
+    }
+
+    .polaroid-card:nth-child(1) { transform: rotate(-4deg) translateY(8px); }
+    .polaroid-card:nth-child(2) { transform: rotate(0deg) translateY(-6px); z-index: 2; }
+    .polaroid-card:nth-child(3) { transform: rotate(4deg) translateY(8px); }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-16px) scale(1.04) !important;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(230, 194, 128, 0.35);
+      z-index: 10;
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #2a0d1e, #4a1228);
+      border: 1px solid rgba(179, 139, 69, 0.35);
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-spring);
+    }
+
+    .polaroid-card:hover .polaroid-frame img {
+      transform: scale(1.06);
+    }
+
+    /* Fallback Romantic SVG Artwork (shown only if local photo not found) */
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, #471127 0%, #1d0714 100%);
+      color: var(--gold-light);
+    }
+
+    .photo-fallback.is-active {
+      display: flex;
+    }
+
+    .fallback-label {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-top: 10px;
+    }
+
+    .fallback-path {
+      font-family: var(--font-sans);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      color: rgba(232, 165, 176, 0.8);
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 194, 128, 0.3);
+    }
+
+    .polaroid-caption {
+      margin-top: 14px;
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: var(--crimson);
+      line-height: 1.1;
+    }
+
+    .polaroid-sub {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       5. LIGHTBOX MODAL
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 3, 12, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 560px;
+      width: 100%;
+      background: linear-gradient(160deg, #240b1b 0%, #13050f 100%);
+      border: 1px solid rgba(230, 194, 128, 0.45);
+      border-radius: 18px;
+      padding: 18px 18px 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      transform: scale(0.92);
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .lightbox.is-open .lightbox-box {
+      transform: scale(1);
+    }
+
+    .lightbox-media {
+      width: 100%;
+      max-height: 62vh;
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1a0713;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .lightbox-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-script);
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-top: 16px;
+    }
+
+    .lightbox-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--rose-gold);
+      margin-top: 4px;
+    }
+
+    .lightbox-close,
+    .lightbox-nav {
+      position: absolute;
+      background: rgba(25, 8, 20, 0.78);
+      border: 1px solid rgba(230, 194, 128, 0.45);
+      color: var(--gold-light);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      z-index: 1;
+      transition: all 0.25s ease;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-nav:hover {
+      background: var(--crimson);
+      border-color: var(--gold-light);
+      transform: scale(1.08);
+    }
+
+    .lightbox-close { top: -16px; right: -16px; }
+    .lightbox-prev { top: 44%; left: -20px; }
+    .lightbox-next { top: 44%; right: -20px; }
+
+    /* ==========================================================================
+       6. MINIMALIST FLOATING CONTROL DOCK
+       ========================================================================== */
+    .control-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(22, 7, 19, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(230, 194, 128, 0.32);
+      border-radius: 999px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(230, 194, 128, 0.1);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover {
+      background: rgba(230, 194, 128, 0.22);
+      border-color: rgba(230, 194, 128, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .dock-btn.is-primary {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      border-color: rgba(247, 226, 181, 0.45);
+      color: #fff;
+    }
+
+    .dock-btn.is-primary:hover {
+      box-shadow: 0 0 22px rgba(196, 30, 58, 0.55);
+    }
+
+    .dock-btn {
+      min-width: 148px;
+      min-height: 44px;
+      justify-content: center;
+    }
+
+    .dock-btn:focus-visible, .wax-seal-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       7. DESKTOP SPREAD WITH TOUCH-FRIENDLY CONTROLS
+       ========================================================================== */
+    @media (pointer: coarse) and (orientation: portrait) {
+      .control-dock { bottom: max(36px, env(safe-area-inset-bottom)); }
+      .dock-btn { min-width: 310px; min-height: 112px; font-size: 26px; }
+      .sky-hint { top: 36px; font-size: 18px; }
+      .page-wrapper { padding: 112px 16px 200px; }
+      .lightbox-close, .lightbox-nav { width: 108px; height: 108px; font-size: 48px; }
+      .lightbox-close { top: -54px; right: -54px; }
+      .lightbox-prev { left: -72px; }
+      .lightbox-next { right: -72px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Background Canvas (Stars, Bokeh, Rose Petals, Fireworks & Lanterns) -->
+  <canvas id="ambient-canvas"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Subtle Sky Interaction Hint -->
+  <div class="sky-hint" id="sky-hint" role="status">Tap anywhere in the night sky for fireworks ✨</div>
+
+  <main class="page-wrapper">
+    <!-- ======================================================================
+         3D LUXURY POP-UP CARD STAGE
+         ====================================================================== -->
+    <section class="card-stage" id="card-stage" aria-label="Romantic New Year Pop-Up Card">
+      <div class="card-book" id="card-book">
+        <div class="card-shadow"></div>
+
+        <!-- LEFT FLAP (Front Cover + Inside Left Panel) -->
+        <div class="card-left-flap">
+          <!-- FRONT COVER -->
+          <div class="card-face card-front">
+            <!-- Ornate Gold Foil Filigree Corners -->
+            <svg class="corner-filigree corner-tl" viewBox="0 0 80 80" fill="none">
+              <path d="M6 74V18C6 11.3726 11.3726 6 18 6H74" stroke="#e6c280" stroke-width="1.6"/>
+              <path d="M14 64V22C14 17.5817 17.5817 14 22 14H64" stroke="#e6c280" stroke-width="0.9" stroke-opacity="0.7"/>
+              <path d="M18 18C26 18 32 24 32 32C24 32 18 26 18 18Z" fill="#e6c280" fill-opacity="0.5"/>
+              <circle cx="14" cy="14" r="2.5" fill="#f7e2b5"/>
+            </svg>
+            <svg class="corner-filigree corner-tr" viewBox="0 0 80 80" fill="none">
+              <path d="M6 74V18C6 11.3726 11.3726 6 18 6H74" stroke="#e6c280" stroke-width="1.6"/>
+              <path d="M14 64V22C14 17.5817 17.5817 14 22 14H64" stroke="#e6c280" stroke-width="0.9" stroke-opacity="0.7"/>
+              <path d="M18 18C26 18 32 24 32 32C24 32 18 26 18 18Z" fill="#e6c280" fill-opacity="0.5"/>
+              <circle cx="14" cy="14" r="2.5" fill="#f7e2b5"/>
+            </svg>
+            <svg class="corner-filigree corner-bl" viewBox="0 0 80 80" fill="none">
+              <path d="M6 74V18C6 11.3726 11.3726 6 18 6H74" stroke="#e6c280" stroke-width="1.6"/>
+              <path d="M14 64V22C14 17.5817 17.5817 14 22 14H64" stroke="#e6c280" stroke-width="0.9" stroke-opacity="0.7"/>
+              <path d="M18 18C26 18 32 24 32 32C24 32 18 26 18 18Z" fill="#e6c280" fill-opacity="0.5"/>
+              <circle cx="14" cy="14" r="2.5" fill="#f7e2b5"/>
+            </svg>
+            <svg class="corner-filigree corner-br" viewBox="0 0 80 80" fill="none">
+              <path d="M6 74V18C6 11.3726 11.3726 6 18 6H74" stroke="#e6c280" stroke-width="1.6"/>
+              <path d="M14 64V22C14 17.5817 17.5817 14 22 14H64" stroke="#e6c280" stroke-width="0.9" stroke-opacity="0.7"/>
+              <path d="M18 18C26 18 32 24 32 32C24 32 18 26 18 18Z" fill="#e6c280" fill-opacity="0.5"/>
+              <circle cx="14" cy="14" r="2.5" fill="#f7e2b5"/>
+            </svg>
+
+            <p class="cover-subtitle">A Midnight Wish</p>
+
+            <div class="cover-title-wrap">
+              <p class="cover-to">To My Dearest Wife</p>
+              <h1 class="cover-main-title">Happy New Year</h1>
+              <div class="cover-divider"></div>
+              <p class="cover-year">2027</p>
+            </div>
+
+            <!-- Interactive 3D Wax Seal -->
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <button class="wax-seal-btn" id="wax-seal-btn" aria-label="Open Greeting Card">
+                <span class="wax-seal-glow"></span>
+                <svg width="88" height="88" viewBox="0 0 100 100" fill="none">
+                  <defs>
+                    <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#e33452"/>
+                      <stop offset="55%" stop-color="#a3142e"/>
+                      <stop offset="100%" stop-color="#590616"/>
+                    </radialGradient>
+                    <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff1cc"/>
+                      <stop offset="50%" stop-color="#e6c280"/>
+                      <stop offset="100%" stop-color="#9e7330"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Organic Wax Edge -->
+                  <path d="M50 5C61 5 69 9 77 15C85 21 94 31 94 46C94 60 89 72 80 81C71 90 61 95 48 95C35 95 23 89 15 79C7 69 5 57 6 44C7 31 14 20 23 13C32 6 39 5 50 5Z" fill="url(#waxGrad)" stroke="url(#goldRing)" stroke-width="2.2"/>
+                  <!-- Inner Embossed Ring -->
+                  <circle cx="50" cy="50" r="33" fill="none" stroke="url(#goldRing)" stroke-width="1.6" stroke-dasharray="3 2"/>
+                  <circle cx="50" cy="50" r="28" fill="rgba(70, 5, 18, 0.25)" stroke="#f7e2b5" stroke-width="1" stroke-opacity="0.6"/>
+                  <!-- Embossed Gold Heart -->
+                  <path d="M50 66C50 66 32 54.5 32 42.5C32 36.7 36.5 32.5 41.8 32.5C45.3 32.5 48.2 34.5 50 37.3C51.8 34.5 54.7 32.5 58.2 32.5C63.5 32.5 68 36.7 68 42.5C68 54.5 50 66 50 66Z" fill="url(#goldRing)"/>
+                </svg>
+              </button>
+              <span class="seal-prompt">Tap the Seal to Open</span>
+            </div>
+          </div>
+
+          <!-- INSIDE LEFT PANEL -->
+          <div class="card-face card-inside-left" inert>
+            <div class="inner-gold-border"></div>
+            <div>
+              <p class="inside-badge">Forever &amp; Always</p>
+              <h2 class="inside-heading">Happy New Year</h2>
+              <div class="inside-year-pill">2027</div>
+            </div>
+
+            <!-- ==================================================================
+                 3D POP-UP FLOWER BOUQUET (ROSES, TULIPS, PEONIES & EUCALYPTUS)
+                 ================================================================== -->
+            <div class="popup-bouquet-anchor" aria-hidden="true">
+              <svg class="bouquet-svg" viewBox="40 39 240 258" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <!-- Rose Gradients -->
+                  <radialGradient id="roseDeep" cx="40%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ff4d6d"/>
+                    <stop offset="48%" stop-color="#c41e3a"/>
+                    <stop offset="100%" stop-color="#6b0a1c"/>
+                  </radialGradient>
+                  <radialGradient id="roseVelvet" cx="45%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#e83654"/>
+                    <stop offset="55%" stop-color="#9b1128"/>
+                    <stop offset="100%" stop-color="#4e0613"/>
+                  </radialGradient>
+                  <!-- Tulip Gradients -->
+                  <linearGradient id="tulipPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffd6e0"/>
+                    <stop offset="55%" stop-color="#f28ca6"/>
+                    <stop offset="100%" stop-color="#c94b6d"/>
+                  </linearGradient>
+                  <linearGradient id="tulipCream" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fffdf8"/>
+                    <stop offset="65%" stop-color="#f7dfc8"/>
+                    <stop offset="100%" stop-color="#dfa69b"/>
+                  </linearGradient>
+                  <!-- Foliage Gradients -->
+                  <linearGradient id="leafEuc" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#5a8f76"/>
+                    <stop offset="100%" stop-color="#274e3d"/>
+                  </linearGradient>
+                  <linearGradient id="leafGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f7e2b5"/>
+                    <stop offset="100%" stop-color="#b88b42"/>
+                  </linearGradient>
+                  <!-- Champagne Silk Ribbon -->
+                  <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff3d6"/>
+                    <stop offset="50%" stop-color="#e6c280"/>
+                    <stop offset="100%" stop-color="#a87c38"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Back Foliage & Eucalyptus Stems -->
+                <g class="sway-slow">
+                  <!-- Left Eucalyptus Branch -->
+                  <path d="M160 258 C135 210 95 160 66 95" stroke="#36614d" stroke-width="3" stroke-linecap="round"/>
+                  <ellipse cx="98" cy="155" rx="14" ry="8" transform="rotate(-38 98 155)" fill="url(#leafEuc)"/>
+                  <ellipse cx="116" cy="176" rx="13" ry="7" transform="rotate(20 116 176)" fill="url(#leafEuc)"/>
+                  <ellipse cx="82" cy="126" rx="13" ry="7.5" transform="rotate(-48 82 126)" fill="url(#leafEuc)"/>
+                  <ellipse cx="70" cy="100" rx="11" ry="6.5" transform="rotate(-62 70 100)" fill="url(#leafEuc)"/>
+
+                  <!-- Right Eucalyptus Branch -->
+                  <path d="M160 258 C185 210 225 160 254 95" stroke="#36614d" stroke-width="3" stroke-linecap="round"/>
+                  <ellipse cx="222" cy="155" rx="14" ry="8" transform="rotate(38 222 155)" fill="url(#leafEuc)"/>
+                  <ellipse cx="204" cy="176" rx="13" ry="7" transform="rotate(-20 204 176)" fill="url(#leafEuc)"/>
+                  <ellipse cx="238" cy="126" rx="13" ry="7.5" transform="rotate(48 238 126)" fill="url(#leafEuc)"/>
+                  <ellipse cx="250" cy="100" rx="11" ry="6.5" transform="rotate(62 250 100)" fill="url(#leafEuc)"/>
+
+                  <!-- Gold-Veined Accent Leaves -->
+                  <path d="M160 245 C140 190 115 120 118 65" stroke="#c89e52" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M118 65 C106 80 108 98 118 106 C128 98 130 80 118 65Z" fill="url(#leafGold)" opacity="0.88"/>
+                  <path d="M160 245 C180 190 205 120 202 65" stroke="#c89e52" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M202 65 C190 80 192 98 202 106 C212 98 214 80 202 65Z" fill="url(#leafGold)" opacity="0.88"/>
+                </g>
+
+                <!-- Graceful Tulips (Left Blush Pink & Right Cream) -->
+                <g class="sway-med">
+                  <!-- Left Blush Tulip -->
+                  <path d="M160 255 C140 205 108 165 92 122" stroke="#3c6e57" stroke-width="3.2" stroke-linecap="round"/>
+                  <g transform="translate(88, 108) rotate(-22)">
+                    <path d="M0 18 C-16 14 -20 -8 -10 -22 C-3 -14 -2 -4 0 18Z" fill="url(#tulipPink)"/>
+                    <path d="M0 18 C16 14 20 -8 10 -22 C3 -14 2 -4 0 18Z" fill="url(#tulipPink)"/>
+                    <path d="M0 19 C-12 12 -11 -14 0 -25 C11 -14 12 12 0 19Z" fill="#ffb8ca"/>
+                  </g>
+
+                  <!-- Right Cream Tulip -->
+                  <path d="M160 255 C180 205 212 165 228 122" stroke="#3c6e57" stroke-width="3.2" stroke-linecap="round"/>
+                  <g transform="translate(232, 108) rotate(22)">
+                    <path d="M0 18 C-16 14 -20 -8 -10 -22 C-3 -14 -2 -4 0 18Z" fill="url(#tulipCream)"/>
+                    <path d="M0 18 C16 14 20 -8 10 -22 C3 -14 2 -4 0 18Z" fill="url(#tulipCream)"/>
+                    <path d="M0 19 C-12 12 -11 -14 0 -25 C11 -14 12 12 0 19Z" fill="#fffaf3"/>
+                  </g>
+
+                  <!-- Upper Center-Left Pink Tulip -->
+                  <path d="M160 255 C154 195 142 135 138 82" stroke="#3c6e57" stroke-width="3" stroke-linecap="round"/>
+                  <g transform="translate(137, 72) rotate(-8)">
+                    <path d="M0 16 C-14 12 -17 -8 -8 -20 C-2 -12 -1 -3 0 16Z" fill="url(#tulipPink)"/>
+                    <path d="M0 16 C14 12 17 -8 8 -20 C2 -12 1 -3 0 16Z" fill="url(#tulipPink)"/>
+                    <path d="M0 17 C-10 10 -9 -12 0 -22 C9 -12 10 10 0 17Z" fill="#ffd9e3"/>
+                  </g>
+                </g>
+
+                <!-- Soft Peonies / White Daisies & Baby's Breath -->
+                <g class="sway-fast">
+                  <!-- White Daisy Left -->
+                  <g transform="translate(106, 166)">
+                    <circle cx="0" cy="-10" r="6" fill="#fffaf5"/>
+                    <circle cx="10" cy="-3" r="6" fill="#fffaf5"/>
+                    <circle cx="6" cy="9" r="6" fill="#fffaf5"/>
+                    <circle cx="-6" cy="9" r="6" fill="#fffaf5"/>
+                    <circle cx="-10" cy="-3" r="6" fill="#fffaf5"/>
+                    <circle cx="0" cy="0" r="5.5" fill="#e6c280"/>
+                  </g>
+                  <!-- White Daisy Right -->
+                  <g transform="translate(214, 166)">
+                    <circle cx="0" cy="-10" r="6" fill="#fffaf5"/>
+                    <circle cx="10" cy="-3" r="6" fill="#fffaf5"/>
+                    <circle cx="6" cy="9" r="6" fill="#fffaf5"/>
+                    <circle cx="-6" cy="9" r="6" fill="#fffaf5"/>
+                    <circle cx="-10" cy="-3" r="6" fill="#fffaf5"/>
+                    <circle cx="0" cy="0" r="5.5" fill="#e6c280"/>
+                  </g>
+                  <!-- Delicate Baby's Breath Clusters -->
+                  <g fill="#fff8f0" opacity="0.95">
+                    <circle cx="186" cy="86" r="3.5"/>
+                    <circle cx="195" cy="94" r="2.8"/>
+                    <circle cx="178" cy="96" r="2.5"/>
+                    <circle cx="115" cy="126" r="3.2"/>
+                    <circle cx="122" cy="118" r="2.4"/>
+                    <circle cx="205" cy="130" r="3"/>
+                    <circle cx="197" cy="122" r="2.5"/>
+                    <circle cx="160" cy="70" r="3.5"/>
+                    <circle cx="169" cy="76" r="2.5"/>
+                    <circle cx="151" cy="77" r="2.5"/>
+                  </g>
+                </g>
+
+                <!-- Hero Velvet Red & Deep Crimson Roses -->
+                <g class="sway-slow">
+                  <!-- Center Hero Crimson Rose -->
+                  <g transform="translate(160, 128)">
+                    <circle cx="0" cy="0" r="29" fill="url(#roseVelvet)"/>
+                    <path d="M-22 -8 C-20 -24 6 -28 18 -14 C28 -2 22 20 4 24 C-14 28 -26 12 -22 -8Z" fill="url(#roseDeep)"/>
+                    <path d="M-15 -6 C-12 -18 6 -19 13 -9 C19 0 14 14 2 16 C-10 18 -18 6 -15 -6Z" fill="#d92344" stroke="#ff7a93" stroke-width="0.7" stroke-opacity="0.5"/>
+                    <path d="M-8 -4 C-6 -11 4 -11 8 -5 C11 1 8 8 1 9 C-6 10 -10 3 -8 -4Z" fill="#a8132c" stroke="#ffb3c1" stroke-width="0.8" stroke-opacity="0.6"/>
+                    <path d="M-3 -2 C-2 -6 3 -5 4 -1 C5 2 2 5 -1 4 C-4 3 -4 -1 -3 -2Z" fill="#70091b"/>
+                  </g>
+
+                  <!-- Left Velvet Rose -->
+                  <g transform="translate(126, 154) scale(0.84)">
+                    <circle cx="0" cy="0" r="28" fill="url(#roseVelvet)"/>
+                    <path d="M-20 -7 C-18 -22 5 -26 16 -13 C26 -2 20 18 4 22 C-12 26 -24 10 -20 -7Z" fill="url(#roseDeep)"/>
+                    <path d="M-13 -5 C-10 -16 5 -17 11 -8 C17 0 12 12 2 14 C-9 16 -16 5 -13 -5Z" fill="#c41e3a" stroke="#ff8fa3" stroke-width="0.7" stroke-opacity="0.5"/>
+                    <path d="M-6 -3 C-4 -9 3 -9 6 -4 C9 1 6 6 1 7 C-5 8 -8 2 -6 -3Z" fill="#7f0c20"/>
+                  </g>
+
+                  <!-- Right Velvet Rose -->
+                  <g transform="translate(194, 154) scale(0.84)">
+                    <circle cx="0" cy="0" r="28" fill="url(#roseVelvet)"/>
+                    <path d="M-20 -7 C-18 -22 5 -26 16 -13 C26 -2 20 18 4 22 C-12 26 -24 10 -20 -7Z" fill="url(#roseDeep)"/>
+                    <path d="M-13 -5 C-10 -16 5 -17 11 -8 C17 0 12 12 2 14 C-9 16 -16 5 -13 -5Z" fill="#c41e3a" stroke="#ff8fa3" stroke-width="0.7" stroke-opacity="0.5"/>
+                    <path d="M-6 -3 C-4 -9 3 -9 6 -4 C9 1 6 6 1 7 C-5 8 -8 2 -6 -3Z" fill="#7f0c20"/>
+                  </g>
+
+                  <!-- Lower Center Accent Rose -->
+                  <g transform="translate(160, 178) scale(0.76)">
+                    <circle cx="0" cy="0" r="26" fill="url(#roseVelvet)"/>
+                    <path d="M-18 -6 C-16 -20 4 -24 15 -12 C24 -2 18 16 3 20 C-11 24 -22 9 -18 -6Z" fill="url(#roseDeep)"/>
+                    <path d="M-11 -4 C-8 -14 4 -15 9 -7 C14 0 10 10 1 12 C-8 14 -14 4 -11 -4Z" fill="#d92344" stroke="#ff8fa3" stroke-width="0.7" stroke-opacity="0.5"/>
+                    <path d="M-5 -2 C-3 -7 2 -7 5 -3 C7 1 5 5 1 6 C-4 6 -6 1 -5 -2Z" fill="#6b0a1c"/>
+                  </g>
+                </g>
+
+                <!-- Luxury Cream & Gold Bouquet Wrap Cone + Champagne Silk Bow -->
+                <g>
+                  <!-- Soft Paper Wrap Cone -->
+                  <path d="M116 206 L160 282 L204 206 Q160 220 116 206Z" fill="#f7ede2" stroke="#e6c280" stroke-width="1.5"/>
+                  <path d="M126 212 L160 278 L194 212" fill="none" stroke="#d8b06a" stroke-width="0.8" opacity="0.6"/>
+                  <!-- Champagne Silk Ribbon Bow -->
+                  <path d="M160 236 C135 222 118 232 126 246 C134 256 150 248 160 242Z" fill="url(#ribbonGold)"/>
+                  <path d="M160 236 C185 222 202 232 194 246 C186 256 170 248 160 242Z" fill="url(#ribbonGold)"/>
+                  <!-- Ribbon Tails -->
+                  <path d="M156 242 L138 282 L148 278 L160 246Z" fill="url(#ribbonGold)"/>
+                  <path d="M164 242 L182 282 L172 278 L160 246Z" fill="url(#ribbonGold)"/>
+                  <!-- Bow Center Knot -->
+                  <ellipse cx="160" cy="240" rx="8" ry="6.5" fill="#f7e2b5" stroke="#a87c38" stroke-width="1"/>
+                </g>
+              </svg>
+            </div>
+
+            <p class="inside-quote">
+              “Every year with you is my favorite chapter. Here is to another 365 days of holding your hand, laughing until midnight, and falling in love with you all over again.”
+            </p>
+
+            <p class="inside-footer-heart">♥ With All My Love ♥</p>
+          </div>
+        </div>
+
+        <!-- INSIDE RIGHT PANEL (Heartfelt Love Letter) -->
+        <div class="card-right-base" inert>
+          <div class="inner-gold-border"></div>
+          <div class="letter-content">
+            <h3 class="letter-salutation">My Love, My Forever,</h3>
+            <p class="letter-para">
+              As the clock strikes midnight and we welcome 2027, my heart is overflowing with gratitude for every smile, every quiet evening, and every memory we shared this past year.
+            </p>
+            <p class="letter-para">
+              You are my home, my greatest adventure, and the warmest light in my life. May this new year bring you endless joy, peace, and all the love you so effortlessly give to me.
+            </p>
+            <p class="letter-para">
+              No matter where 2027 takes us, as long as your hand is in mine, it will be our most magical year yet.
+            </p>
+            <p class="letter-sign">Forever Yours ♥</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3-PHOTO MEMORY GALLERY ("OUR PRECIOUS MOMENTS")
+         ======================================================================
+         INSTRUCTIONS TO ADD YOUR OWN PHOTOS:
+         1. Create a folder named "img" in the same directory as this HTML file.
+         2. Place your 3 photos inside and name them:
+            - img/pic1.jpg  (also supports .png or .jpeg automatically)
+            - img/pic2.jpg
+            - img/pic3.jpg
+         ====================================================================== -->
+    <section class="gallery-section" inert id="gallery-section" aria-label="Our Precious Moments Photo Gallery">
+      <p class="gallery-eyebrow">Captured in Time</p>
+      <h2 class="gallery-title">Our Precious Moments</h2>
+
+      <div class="polaroid-fan">
+        <!-- PHOTO 1 -->
+        <article class="polaroid-card" data-index="0" tabindex="0" role="button" aria-label="View Memory 1">
+          <div class="polaroid-frame">
+            <!-- Place your first photo at img/pic1.jpg -->
+            <img alt="Our Precious Memory 1" data-base="img/pic1" />
+            <div class="photo-fallback" aria-hidden="true">
+              <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="28" stroke="#e6c280" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <path d="M32 45C32 45 18 36.2 18 26.8C18 22.3 21.5 19 25.6 19C28.3 19 30.6 20.6 32 22.8C33.4 20.6 35.7 19 38.4 19C42.5 19 46 22.3 46 26.8C46 36.2 32 45 32 45Z" fill="#e8a5b0" fill-opacity="0.85"/>
+              </svg>
+              <span class="fallback-label">Memory I</span>
+              <span class="fallback-path">Place img/pic1.jpg</span>
+            </div>
+          </div>
+          <p class="polaroid-caption">Here we started</p>
+          <p class="polaroid-sub">Memory I • Tap</p>
+        </article>
+
+        <!-- PHOTO 2 -->
+        <article class="polaroid-card" data-index="1" tabindex="0" role="button" aria-label="View Memory 2">
+          <div class="polaroid-frame">
+            <!-- Place your second photo at img/pic2.jpg -->
+            <img alt="Our Precious Memory 2" data-base="img/pic2" />
+            <div class="photo-fallback" aria-hidden="true">
+              <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="28" stroke="#e6c280" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <path d="M32 16L35.8 25.8L46 26.8L38.2 33.4L40.6 43.5L32 38L23.4 43.5L25.8 33.4L18 26.8L28.2 25.8L32 16Z" fill="#e6c280" fill-opacity="0.85"/>
+              </svg>
+              <span class="fallback-label">Memory II</span>
+              <span class="fallback-path">Place img/pic2.jpg</span>
+            </div>
+          </div>
+          <p class="polaroid-caption">Together Forever</p>
+          <p class="polaroid-sub">Memory II • Tap</p>
+        </article>
+
+        <!-- PHOTO 3 -->
+        <article class="polaroid-card" data-index="2" tabindex="0" role="button" aria-label="View Memory 3">
+          <div class="polaroid-frame">
+            <!-- Place your third photo at img/pic3.jpg -->
+            <img alt="Our Precious Memory 3" data-base="img/pic3" />
+            <div class="photo-fallback" aria-hidden="true">
+              <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="28" stroke="#e6c280" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <path d="M22 36C22 28 28 20 32 16C36 20 42 28 42 36C42 42 37.5 46 32 46C26.5 46 22 42 22 36Z" fill="#c41e3a" fill-opacity="0.85"/>
+                <circle cx="32" cy="34" r="5" fill="#f7e2b5"/>
+              </svg>
+              <span class="fallback-label">Memory III</span>
+              <span class="fallback-path">Place img/pic3.jpg</span>
+            </div>
+          </div>
+          <p class="polaroid-caption">Here's to 2027</p>
+          <p class="polaroid-sub">Memory III • Tap</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       LIGHTBOX MODAL FOR MEMORY PHOTOS
+       ======================================================================== -->
+  <div class="lightbox" inert id="lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <div class="lightbox-box">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+      <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous Photo">‹</button>
+      <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next Photo">›</button>
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <h3 class="lightbox-caption" id="lightbox-caption"></h3>
+      <p class="lightbox-note" id="lightbox-note"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MINIMALIST FLOATING ROMANTIC CONTROL DOCK
+       ======================================================================== -->
+  <nav class="control-dock" aria-label="Card Controls">
+    <button type="button" class="dock-btn is-primary" id="btn-toggle-card"
+            aria-controls="card-book gallery-section" aria-expanded="false">
+      <span id="card-toggle-label">Open Card</span>
+    </button>
+  </nav>
+
+  <!-- Put your background track in the mp3 folder next to this HTML file. -->
+  <audio id="background-music" src="mp3/tune.mp3" preload="auto" autoplay loop></audio>
+
+  <script>
+    /* ========================================================================
+       1. SMART PHOTO LOADER (.jpg -> .png -> .jpeg -> Elegant SVG Fallback)
+       ======================================================================== */
+    const memories = [
+      {
+        title: 'My Favorite Smile',
+        note: 'Every moment with you feels like home.',
+        base: 'img/pic1',
+        resolvedSrc: null
+      },
+      {
+        title: 'Together Forever',
+        note: 'Thank you for being my partner in everything.',
+        base: 'img/pic2',
+        resolvedSrc: null
+      },
+      {
+        title: "Here's to 2027",
+        note: 'To a lifetime of new adventures hand in hand.',
+        base: 'img/pic3',
+        resolvedSrc: null
+      }
+    ];
+
+    document.querySelectorAll('.polaroid-card').forEach((card, idx) => {
+      const img = card.querySelector('img');
+      const fallback = card.querySelector('.photo-fallback');
+      const extensions = ['.jpg', '.png', '.jpeg'];
+      let attempt = 0;
+
+      img.addEventListener('load', () => {
+        memories[idx].resolvedSrc = img.src;
+        fallback.classList.remove('is-active');
+        img.style.display = 'block';
+      });
+
+      img.addEventListener('error', () => {
+        attempt++;
+        if (attempt < extensions.length) {
+          img.src = memories[idx].base + extensions[attempt];
+        } else {
+          img.style.display = 'none';
+          fallback.classList.add('is-active');
+        }
+      });
+      // Start only after both handlers are ready, including for cached local files.
+      img.src = memories[idx].base + extensions[0];
+    });
+
+    /* ========================================================================
+       2. 3D CARD OPEN / CLOSE & TILT INTERACTION
+       ======================================================================== */
+    const cardStage = document.getElementById('card-stage');
+    const cardBook = document.getElementById('card-book');
+    const waxSealBtn = document.getElementById('wax-seal-btn');
+    const gallerySection = document.getElementById('gallery-section');
+    const btnToggleCard = document.getElementById('btn-toggle-card');
+    const cardToggleLabel = document.getElementById('card-toggle-label');
+    const cardFront = cardBook.querySelector('.card-front');
+    const insideLeft = cardBook.querySelector('.card-inside-left');
+    const insideRight = cardBook.querySelector('.card-right-base');
+
+    function setCardOpen(open) {
+      cardBook.classList.toggle('is-open', open);
+      gallerySection.classList.toggle('is-visible', open);
+      btnToggleCard.setAttribute('aria-expanded', String(open));
+      cardToggleLabel.textContent = open ? 'Close Card' : 'Open Card';
+      if (document.activeElement === waxSealBtn) btnToggleCard.focus({ preventScroll: true });
+      cardFront.inert = open;
+      insideLeft.inert = insideRight.inert = gallerySection.inert = !open;
+      if (open) triggerCelebrationBurst();
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    waxSealBtn.addEventListener('click', () => setCardOpen(true));
+    btnToggleCard.addEventListener('click', () => {
+      setCardOpen(!cardBook.classList.contains('is-open'));
+    });
+
+    // Subtle 3D tilt-on-hover based on pointer movement (desktop)
+    window.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 820 || window.matchMedia('(hover: none)').matches) return;
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      const rotY = nx * 5;
+      const rotX = -ny * 4;
+      cardStage.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    });
+
+    /* ========================================================================
+       3. LIGHTBOX MODAL FOR THE 3 MEMORY PHOTOS
+       ======================================================================== */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxMedia = document.getElementById('lightbox-media');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxNote = document.getElementById('lightbox-note');
+    let currentPhotoIdx = 0;
+
+    function openLightbox(index) {
+      currentPhotoIdx = (index + memories.length) % memories.length;
+      const item = memories[currentPhotoIdx];
+      const card = document.querySelector(`.polaroid-card[data-index="${currentPhotoIdx}"]`);
+
+      lightboxMedia.innerHTML = '';
+      if (item.resolvedSrc) {
+        const img = document.createElement('img');
+        img.src = item.resolvedSrc;
+        img.alt = item.title;
+        lightboxMedia.appendChild(img);
+      } else {
+        const cloneFallback = card.querySelector('.photo-fallback').cloneNode(true);
+        cloneFallback.classList.add('is-active');
+        lightboxMedia.appendChild(cloneFallback);
+      }
+
+      lightboxCaption.textContent = item.title;
+      lightboxNote.textContent = item.note;
+      lightbox.inert = false;
+      lightbox.classList.add('is-open');
+      document.querySelector('.page-wrapper').inert = true;
+      btnToggleCard.disabled = true;
+      document.getElementById('lightbox-close').focus({ preventScroll: true });
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightbox.inert = true;
+      document.querySelector('.page-wrapper').inert = false;
+      btnToggleCard.disabled = false;
+      document.querySelectorAll('.polaroid-card')[currentPhotoIdx].focus({ preventScroll: true });
+    }
+
+    document.querySelectorAll('.polaroid-card').forEach((card) => {
+      const idx = Number(card.dataset.index);
+      card.addEventListener('click', () => openLightbox(idx));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(idx);
+        }
+      });
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', () => openLightbox(currentPhotoIdx - 1));
+    document.getElementById('lightbox-next').addEventListener('click', () => openLightbox(currentPhotoIdx + 1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(currentPhotoIdx - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentPhotoIdx + 1);
+    });
+
+    /* ========================================================================
+       4. BACKGROUND MUSIC
+       ======================================================================== */
+    const music = document.getElementById('background-music');
+    const skyHint = document.getElementById('sky-hint');
+    const fireworksHint = skyHint.textContent;
+    const gestures = ['pointerup', 'touchend', 'click', 'keydown'];
+    let waitingForTap = false;
+
+    function finishMusicStartup() {
+      for (const event of gestures) {
+        document.removeEventListener(event, startMusic, true);
+      }
+      waitingForTap = false;
+      skyHint.textContent = fireworksHint;
+    }
+
+    function startMusic(event) {
+      if (music.error || !music.paused) return;
+      if (event && event.type === 'keydown' &&
+          (event.repeat || event.ctrlKey || event.metaKey || event.altKey)) return;
+
+      // Call play directly during the gesture, before any animation or timer.
+      const attempt = music.play();
+      if (!attempt) return;
+      attempt.catch(error => {
+        if (!music.paused || music.error) return;
+        if (error.name === 'NotAllowedError' || error.name === 'AbortError') {
+          waitingForTap = true;
+          skyHint.textContent = 'Tap anywhere to play our song ♫';
+          skyHint.style.opacity = '1';
+        } else {
+          console.warn('Could not start the background track.', error);
+        }
+      });
+    }
+
+    // Let the same tap open the card or launch fireworks and start the music.
+    for (const event of gestures) {
+      document.addEventListener(event, startMusic, { capture: true, passive: true });
+    }
+    music.addEventListener('playing', finishMusicStartup, { once: true });
+    music.addEventListener('error', () => {
+      finishMusicStartup();
+      console.warn('Check that mp3/tune.mp3 is present and playable.');
+    }, { once: true });
+    startMusic();
+
+    /* ========================================================================
+       5. FULL-SCREEN HTML5 CANVAS: STARS, BOKEH, PETALS, FIREWORKS & LANTERNS
+       ======================================================================== */
+    const canvas = document.getElementById('ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+
+    const stars = [];
+    const bokeh = [];
+    const petals = [];
+    const particles = [];
+    const lanterns = [];
+
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      initAmbientEntities();
+    }
+
+    function initAmbientEntities() {
+      stars.length = 0;
+      for (let i = 0; i < 110; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H * 0.78,
+          r: Math.random() * 1.4 + 0.3,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.02 + 0.008
+        });
+      }
+
+      bokeh.length = 0;
+      for (let i = 0; i < 22; i++) {
+        bokeh.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 26 + 10,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.3 - 0.1,
+          alpha: Math.random() * 0.12 + 0.04,
+          hue: Math.random() > 0.4 ? '230, 194, 128' : '232, 165, 176'
+        });
+      }
+
+      petals.length = 0;
+      for (let i = 0; i < 20; i++) {
+        petals.push(createPetal(Math.random() * H));
+      }
+    }
+
+    function createPetal(startY = -20) {
+      return {
+        x: Math.random() * W,
+        y: startY,
+        size: Math.random() * 7 + 5,
+        vy: Math.random() * 0.9 + 0.45,
+        vx: (Math.random() - 0.5) * 0.6,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.03,
+        swayPhase: Math.random() * Math.PI * 2,
+        color: Math.random() > 0.35 ? '#c41e3a' : '#e87a90'
+      };
+    }
+
+    // Launch a romantic willow or heart-shaped firework burst
+    function launchFirework(x, y, isHeart = false) {
+      const palette = ['#f7e2b5', '#e6c280', '#ff8fa3', '#ffd1dc', '#ffffff'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+
+      if (isHeart) {
+        const count = 46;
+        for (let i = 0; i < count; i++) {
+          const t = (i / count) * Math.PI * 2;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          particles.push({
+            x, y,
+            vx: hx * 0.22 + (Math.random() - 0.5) * 0.3,
+            vy: hy * 0.22 + (Math.random() - 0.5) * 0.3,
+            alpha: 1,
+            decay: 0.013 + Math.random() * 0.006,
+            r: Math.random() * 2.2 + 1.4,
+            color: i % 2 === 0 ? '#ff6b8b' : '#f7e2b5',
+            gravity: 0.035
+          });
+        }
+      } else {
+        const count = 52;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 4.4 + 1.2;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.01,
+            r: Math.random() * 2.4 + 1,
+            color: Math.random() > 0.3 ? color : '#e6c280',
+            gravity: 0.055
+          });
+        }
+      }
+    }
+
+    function spawnLantern() {
+      lanterns.push({
+        x: Math.random() * W * 0.8 + W * 0.1,
+        y: H + 30,
+        vy: Math.random() * 0.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        size: Math.random() * 10 + 14,
+        alpha: 0.95,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    function triggerCelebrationBurst() {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          launchFirework(
+            W * (0.18 + Math.random() * 0.64),
+            H * (0.14 + Math.random() * 0.34),
+            i % 2 === 0
+          );
+        }, i * 260);
+      }
+    }
+
+    // Start the original 14 fireworks and seven lanterns with the page.
+    function celebrate2027() {
+      for (let i = 0; i < 14; i++) {
+        setTimeout(() => {
+          // Aim beside the cover on desktop and along the top edge on phones.
+          const margin = Math.max(0, (W - cardBook.offsetWidth) / 2);
+          const side = margin > 90;
+          const inset = side ? margin * (0.3 + Math.random() * 0.4)
+                             : W * (0.12 + Math.random() * 0.28);
+          const x = i % 2 ? W - inset : inset;
+          const y = side ? H * (0.14 + Math.random() * 0.45)
+                         : Math.max(32, cardBook.getBoundingClientRect().top * (0.4 + Math.random() * 0.4));
+          launchFirework(x, y, i % 3 === 0);
+          if (i % 2 === 0) spawnLantern();
+        }, i * 340);
+      }
+    }
+
+    // Click/tap anywhere on the night sky for a romantic firework
+    canvas.addEventListener('click', (e) => {
+      launchFirework(e.clientX, e.clientY, Math.random() > 0.45);
+      if (!waitingForTap) skyHint.style.opacity = '0';
+    });
+
+    // Periodic gentle ambient fireworks
+    setInterval(() => {
+      if (document.hidden) return;
+      launchFirework(
+        W * (0.15 + Math.random() * 0.7),
+        H * (0.12 + Math.random() * 0.3),
+        Math.random() > 0.7
+      );
+    }, 4200);
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Twinkling Stars
+      for (const s of stars) {
+        s.phase += s.speed;
+        const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 244, 224, ${a})`;
+        ctx.fill();
+      }
+
+      // 2. Drifting Golden Bokeh
+      for (const b of bokeh) {
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.y < -b.r * 2) { b.y = H + b.r * 2; b.x = Math.random() * W; }
+        const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        grad.addColorStop(0, `rgba(${b.hue}, ${b.alpha})`);
+        grad.addColorStop(1, `rgba(${b.hue}, 0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Glowing Wish Lanterns
+      for (let i = lanterns.length - 1; i >= 0; i--) {
+        const l = lanterns[i];
+        l.phase += 0.025;
+        l.y -= l.vy;
+        l.x += l.vx + Math.sin(l.phase) * 0.25;
+        if (l.y < -60) { lanterns.splice(i, 1); continue; }
+
+        const glow = ctx.createRadialGradient(l.x, l.y, 2, l.x, l.y, l.size * 2.2);
+        glow.addColorStop(0, 'rgba(255, 224, 150, 0.55)');
+        glow.addColorStop(1, 'rgba(255, 160, 80, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(l.x, l.y, l.size * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255, 210, 125, 0.9)';
+        ctx.beginPath();
+        const x = l.x - l.size * 0.45;
+        const y = l.y - l.size * 0.65;
+        if (ctx.roundRect) ctx.roundRect(x, y, l.size * 0.9, l.size * 1.25, 4);
+        else ctx.rect(x, y, l.size * 0.9, l.size * 1.25);
+        ctx.fill();
+      }
+
+      // 4. Falling Silk Rose Petals
+      for (const p of petals) {
+        p.swayPhase += 0.02;
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.55;
+        p.rot += p.vRot;
+        if (p.y > H + 20) Object.assign(p, createPetal(-20));
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.72;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 5. Firework Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.vx *= 0.985;
+        pt.vy = pt.vy * 0.985 + pt.gravity;
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.alpha -= pt.decay;
+        if (pt.alpha <= 0) { particles.splice(i, 1); continue; }
+
+        ctx.save();
+        ctx.globalAlpha = pt.alpha;
+        ctx.fillStyle = pt.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    // The script is at the end of the body. Photos and audio can load independently.
+    resizeCanvas();
+    animateCanvas();
+    celebrate2027();
+  </script>
+</body>
+</html>
